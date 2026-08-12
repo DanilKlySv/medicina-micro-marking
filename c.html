@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Версия C — Чек-лист подготовки к эндопротезированию</title>
+  <meta name="description" content="Скачайте бесплатный чек-лист «Как подготовиться к эндопротезированию» от АО «Медицина». Спокойная подготовка снижает тревожность и помогает пройти путь к операции увереннее." />
+  <style>
+/* MEDICINA.RU — A/B landing prototypes
+   Brand: clinical white + clinic crimson (АО «Медицина») */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
+
+:root {
+  --brand: #b01e2d;
+  --brand-dark: #8a1622;
+  --brand-soft: #f8e9eb;
+  --ink: #1a1c1f;
+  --ink-muted: #5c636c;
+  --line: #e4e7ec;
+  --bg: #f6f4f1;
+  --surface: #ffffff;
+  --success: #1f6b4a;
+  --warn: #8a5a00;
+  --radius: 4px;
+  --shadow: 0 12px 40px rgba(26, 28, 31, 0.08);
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --max: 1120px;
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+.container {
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+}
+
+/* —— Prototype bar —— */
+.proto-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #111;
+  color: #fff;
+  font-size: 13px;
+}
+
+.proto-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+}
+
+.proto-bar a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.7;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+}
+
+.proto-bar a:hover,
+.proto-bar a.is-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-bar__label {
+  opacity: 0.55;
+  margin-right: 0.35rem;
+}
+
+/* —— Site header —— */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logo__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+}
+
+.logo__sub {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.header-contacts {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.header-contacts a.phone {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* —— Breadcrumbs —— */
+.breadcrumbs {
+  padding: 0.85rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: ' / ';
+  margin-left: 0.35rem;
+  color: #b0b6bf;
+}
+
+.breadcrumbs a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--brand);
+}
+
+/* —— Hero —— */
+.hero {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  min-height: min(78vh, 640px);
+  display: grid;
+  align-items: end;
+}
+
+.hero--a {
+  background:
+    linear-gradient(105deg, rgba(26, 28, 31, 0.88) 0%, rgba(176, 30, 45, 0.55) 55%, rgba(26, 28, 31, 0.35) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="%232a3038"/><stop offset="1" stop-color="%234a5560"/></linearGradient></defs><rect fill="url(%23g)" width="800" height="600"/><circle cx="620" cy="180" r="160" fill="%23353d48" opacity=".5"/><circle cx="120" cy="480" r="200" fill="%231a1c1f" opacity=".4"/></svg>') center/cover;
+}
+
+.hero--b {
+  background:
+    linear-gradient(120deg, rgba(26, 28, 31, 0.92) 10%, rgba(138, 22, 34, 0.7) 70%, rgba(26, 28, 31, 0.4) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect fill="%231e242c" width="800" height="600"/><path d="M0 400 Q200 280 400 380 T800 300 V600 H0Z" fill="%232b333d"/><path d="M0 480 Q250 360 500 460 T800 400 V600 H0Z" fill="%23161a20" opacity=".8"/></svg>') center/cover;
+}
+
+.hero--c {
+  background:
+    linear-gradient(160deg, rgba(31, 107, 74, 0.85) 0%, rgba(26, 28, 31, 0.75) 45%, rgba(176, 30, 45, 0.45) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect fill="%231a2e28" width="800" height="600"/><circle cx="650" cy="120" r="180" fill="%232a4a3e" opacity=".6"/><rect x="40" y="320" width="280" height="200" rx="8" fill="%23fff" opacity=".06"/></svg>') center/cover;
+}
+
+.hero__inner {
+  padding: 4.5rem 0 3.5rem;
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  font-size: 1.05rem;
+  opacity: 0.92;
+  margin: 0 0 1.75rem;
+  max-width: 34em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hero__note {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  max-width: 36em;
+  margin: 0;
+}
+
+/* —— Buttons —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+.btn--primary:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn--outline:hover {
+  background: var(--brand-soft);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--lg {
+  padding: 1rem 1.6rem;
+  font-size: 1rem;
+}
+
+/* —— Trust strip —— */
+.trust {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+.trust__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trust__list li {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--brand);
+}
+
+.trust__list strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.92rem;
+  margin-bottom: 0.15rem;
+}
+
+/* —— Sections —— */
+.section {
+  padding: 3.25rem 0;
+}
+
+.section--alt {
+  background: var(--surface);
+}
+
+.section__head {
+  margin-bottom: 1.75rem;
+  max-width: 40rem;
+}
+
+.section__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.section__head p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.prose {
+  max-width: 48rem;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+.section--alt .panel {
+  background: var(--bg);
+}
+
+.panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.panel li {
+  margin-bottom: 0.4rem;
+  color: var(--ink-muted);
+}
+
+/* —— CTA band —— */
+.cta-band {
+  background: var(--brand);
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+
+.cta-band p {
+  margin: 0;
+  opacity: 0.9;
+  max-width: 36em;
+  font-size: 0.95rem;
+}
+
+.cta-band .btn--primary {
+  background: #fff;
+  color: var(--brand);
+  border-color: #fff;
+}
+
+.cta-band .btn--primary:hover {
+  background: var(--brand-soft);
+}
+
+.cta-band .btn--ghost {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* —— Doctors —— */
+.doctors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.doctor {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+}
+
+.doctor__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d8dde4, #9aa3ae);
+  margin-bottom: 0.85rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.doctor h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+}
+
+.doctor__role {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0 0 0.5rem;
+}
+
+.doctor__meta {
+  font-size: 0.8rem;
+  color: var(--brand);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* —— Pricing / OMS —— */
+.price-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.price-main {
+  background: var(--ink);
+  color: #fff;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+}
+
+.price-main__label {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin: 0 0 0.35rem;
+}
+
+.price-main__value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 0 0 0.75rem;
+}
+
+.price-main p {
+  margin: 0 0 1.25rem;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.price-side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+.price-side h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.price-side ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+/* —— FAQ —— */
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 0.65rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.section--alt .faq details {
+  background: var(--bg);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::before {
+  content: '+';
+  display: inline-block;
+  width: 1.25rem;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.faq details[open] summary::before {
+  content: '−';
+}
+
+.faq details p {
+  margin: 0.75rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* —— Reviews —— */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.review {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+}
+
+.section--alt .review {
+  background: var(--bg);
+}
+
+.review__text {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0 0 1rem;
+}
+
+.review__author {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.review__meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0.15rem 0 0;
+}
+
+/* —— Forms —— */
+.form-shell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.form-shell h3 {
+  font-family: var(--font-display);
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.form-shell > p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.field-check {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.field-check input {
+  margin-top: 0.2rem;
+}
+
+.form-success {
+  display: none;
+  padding: 1rem;
+  background: #e8f5ef;
+  color: var(--success);
+  border-radius: var(--radius);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.form-shell.is-sent .form-grid,
+.form-shell.is-sent > .btn {
+  display: none;
+}
+
+.form-shell.is-sent .form-success {
+  display: block;
+}
+
+.split-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* —— Disclaimer —— */
+.disclaimer {
+  background: #fff8e8;
+  border: 1px solid #f0d78c;
+  border-left: 4px solid var(--warn);
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: #5c4a1e;
+}
+
+.disclaimer strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--warn);
+}
+
+.disclaimer--dark {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.25);
+  border-left-color: #f0d78c;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.disclaimer--dark strong {
+  color: #f0d78c;
+}
+
+/* —— Checklist preview (C) —— */
+.checklist-preview {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  position: relative;
+}
+
+.checklist-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0.6rem 0.6rem auto auto;
+  width: 48px;
+  height: 64px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand);
+  border-radius: 2px;
+  transform: rotate(6deg);
+}
+
+.checklist-preview h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+}
+
+.checklist-preview ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink-muted);
+}
+
+.checklist-preview li {
+  margin-bottom: 0.45rem;
+}
+
+/* —— Docs list —— */
+.docs-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.docs-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+
+.section--alt .docs-list li {
+  background: var(--bg);
+}
+
+/* —— Schema comments panel —— */
+.schema-note {
+  margin-top: 2rem;
+  padding: 1rem 1.15rem;
+  background: #eef2f8;
+  border: 1px dashed #8aa0c2;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.schema-note code {
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+}
+
+/* —— Footer —— */
+.site-footer {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2.5rem 0 2rem;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-footer h3 {
+  color: #fff;
+  font-size: 0.95rem;
+  margin: 0 0 0.65rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
+
+.site-footer__copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* —— Sticky mobile CTA —— */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* —— Index page —— */
+.index-hero {
+  padding: 4rem 0 3rem;
+  background:
+    linear-gradient(135deg, #1a1c1f 0%, #3d151c 55%, #b01e2d 100%);
+  color: #fff;
+}
+
+.index-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 0.75rem;
+  max-width: 16em;
+}
+
+.index-hero p {
+  margin: 0;
+  opacity: 0.9;
+  max-width: 40em;
+}
+
+.version-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: -2rem auto 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.version-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.version-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  color: inherit;
+}
+
+.version-card__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.version-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.version-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.doc-links {
+  list-style: none;
+  margin: 0 0 3rem;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.doc-links a {
+  display: block;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.doc-links a:hover {
+  border-color: var(--brand);
+}
+
+.doc-links span {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* —— Animations —— */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__inner {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.trust__list li {
+  animation: fade-up 0.55s ease-out both;
+}
+
+.trust__list li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.trust__list li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.trust__list li:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* —— Responsive —— */
+@media (max-width: 900px) {
+  .trust__list,
+  .doctors,
+  .reviews,
+  .grid-2,
+  .price-card,
+  .split-form,
+  .version-cards,
+  .site-footer__grid,
+  .docs-list {
+    grid-template-columns: 1fr;
+  }
+
+  .header-contacts .hide-sm {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__inner {
+    padding: 2.75rem 0 2.25rem;
+  }
+
+  .section {
+    padding: 2.25rem 0;
+  }
+
+  .sticky-cta {
+    display: block;
+  }
+
+  body {
+    padding-bottom: 76px;
+  }
+
+  .proto-bar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalOrganization",
+        "@id": "https://www.medicina.ru/#organization",
+        "name": "АО «Медицина» (клиника академика Ройтберга)",
+        "url": "https://www.medicina.ru/",
+        "telephone": "+7-495-995-00-33",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2-й Тверской-Ямской переулок, дом 10",
+          "addressLocality": "Москва",
+          "postalCode": "125047",
+          "addressCountry": "RU"
+        }
+      },
+      {
+        "@type": ["MedicalWebPage", "WebPage"],
+        "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/#webpage",
+        "url": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/",
+        "name": "Подготовка к эндопротезированию — бесплатный чек-лист",
+        "publisher": { "@id": "https://www.medicina.ru/#organization" },
+        "about": { "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/#procedure" },
+        "mentions": [
+          { "@id": "https://www.medicina.ru/nashi-vrachi/tarasov_evgeniy_petrovich/#person" },
+          { "@id": "https://www.medicina.ru/nashi-vrachi/odinochenko_ilya_nikolaevich/#person" },
+          { "@id": "https://www.medicina.ru/nashi-vrachi/abkaryan_georgiy_mevludovich/#person" },
+          { "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/checklist.pdf#document" }
+        ],
+        "breadcrumb": { "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/#breadcrumb" }
+      },
+      {
+        "@type": "MedicalProcedure",
+        "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/#procedure",
+        "name": "Эндопротезирование (замена сустава)",
+        "description": "Хирургическая замена повреждённого сустава искусственным эндопротезом.",
+        "preparation": "Чек-лист подготовки: образ жизни, обследования, документы, отказ от алкоголя и антикоагулянтов по схеме врача, знакомство с реабилитацией."
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/#checklist",
+        "name": "Как подготовиться к эндопротезированию",
+        "description": "Практический чек-лист подготовки к операции по замене сустава: за месяцы, недели и дни до вмешательства.",
+        "url": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/checklist.pdf",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Обсудить показания с травматологом-ортопедом" },
+          { "@type": "HowToStep", "position": 2, "name": "Пройти обследования и узких специалистов" },
+          { "@type": "HowToStep", "position": 3, "name": "Подготовить дом и опоры для ранней реабилитации" },
+          { "@type": "HowToStep", "position": 4, "name": "Скорректировать образ жизни и вес" },
+          { "@type": "HowToStep", "position": 5, "name": "Собрать документы (в т.ч. для ОМС)" },
+          { "@type": "HowToStep", "position": 6, "name": "За неделю исключить алкоголь; за 4–5 дней — антикоагулянты по схеме врача" }
+        ]
+      },
+      {
+        "@type": "DigitalDocument",
+        "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/checklist.pdf#document",
+        "name": "Как подготовиться к эндопротезированию",
+        "description": "PDF-чек-лист подготовки к эндопротезированию (в прототипе — условный URL, по аналогии с EntryPoint формы записи).",
+        "encodingFormat": "application/pdf",
+        "url": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/checklist.pdf",
+        "author": { "@id": "https://www.medicina.ru/#organization" },
+        "about": { "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/#procedure" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://www.medicina.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Диагностика и лечение", "item": "https://www.medicina.ru/diagnostika-i-lechenie/" },
+          { "@type": "ListItem", "position": 3, "name": "Эндопротезирование суставов", "item": "https://www.medicina.ru/diagnostika-i-lechenie/jendoprotezirovanie/c/" }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.medicina.ru/nashi-vrachi/tarasov_evgeniy_petrovich/#person",
+        "name": "Тарасов Евгений Петрович",
+        "url": "https://www.medicina.ru/nashi-vrachi/tarasov_evgeniy_petrovich/",
+        "jobTitle": "Травматолог-ортопед",
+        "description": "Травматология и ортопедия. Член Ассоциации травматологов-ортопедов России. Стаж 22 года.",
+        "worksFor": { "@id": "https://www.medicina.ru/#organization" },
+        "memberOf": {
+          "@type": "Organization",
+          "name": "Ассоциация травматологов-ортопедов России"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.medicina.ru/nashi-vrachi/odinochenko_ilya_nikolaevich/#person",
+        "name": "Одиноченко Илья Николаевич",
+        "url": "https://www.medicina.ru/nashi-vrachi/odinochenko_ilya_nikolaevich/",
+        "jobTitle": "Травматолог-ортопед",
+        "description": "Травматология и ортопедия. Стаж 18 лет.",
+        "worksFor": { "@id": "https://www.medicina.ru/#organization" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.medicina.ru/nashi-vrachi/abkaryan_georgiy_mevludovich/#person",
+        "name": "Абкарян Георгий Мевлудович",
+        "url": "https://www.medicina.ru/nashi-vrachi/abkaryan_georgiy_mevludovich/",
+        "jobTitle": "Врач — травматолог-ортопед",
+        "description": "Травматология и ортопедия. Стаж 7 лет.",
+        "worksFor": { "@id": "https://www.medicina.ru/#organization" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-version="C">
+  <div class="proto-bar">
+    <div class="container proto-bar__inner">
+      <div>Версия C</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="logo">
+        <span class="logo__name">Медицина</span>
+        <span class="logo__sub">Клиника академика Ройтберга</span>
+      </div>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Контакты">Меню</button>
+      <div class="header-contacts" data-header-contacts>
+        <span class="hide-sm">Бесплатный гайд по подготовке</span>
+        <a class="btn btn--primary" href="#lead" style="padding:0.55rem 1rem">Получить чек-лист</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <div class="container">
+      <ol>
+        <li><a href="https://www.medicina.ru/">Главная</a></li>
+        <li><a href="https://www.medicina.ru/diagnostika-i-lechenie/">Диагностика и лечение</a></li>
+        <li>Эндопротезирование суставов</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="hero hero--c">
+    <div class="container hero__inner">
+      <span class="hero__eyebrow">Версия C · Подготовка без тревоги</span>
+      <h1>Бесплатный чек-лист «Как подготовиться к эндопротезированию»</h1>
+      <p class="hero__lead">
+        Понятный пошаговый план на месяцы, недели и дни до операции.
+        Помогает снизить тревожность и прийти к консультации уже с ясным списком действий.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#lead">Получить на email</a>
+        <a class="btn btn--ghost btn--lg" href="#preview">Смотреть содержание</a>
+      </div>
+      <p class="hero__note">Материал информационный и не заменяет консультацию врача. Без спама — только чек-лист и полезные напоминания клиники.</p>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="container">
+      <ul class="trust__list">
+        <li><strong>Спокойствие</strong> Чёткий план вместо неопределённости</li>
+        <li><strong>Практика</strong> Списки дел, документов и вопросов врачу</li>
+        <li><strong>Опыт клиники</strong> Рекомендации команды АО «Медицина»</li>
+        <li><strong>Бесплатно</strong> PDF на почту за 1 минуту</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="lead">
+    <div class="container split-form">
+      <div>
+        <div class="section__head">
+          <h2>Получите чек-лист на почту</h2>
+          <p>Подготовка — важная часть успеха операции: меньше хаоса, больше контроля и уверенности.</p>
+        </div>
+        <div class="checklist-preview" id="preview">
+          <h3>Внутри гайда</h3>
+          <ol>
+            <li>Что обсудить с травматологом-ортопедом на первой консультации</li>
+            <li>Какие обследования обычно нужны и в каком порядке</li>
+            <li>Как подготовить дом к возвращению после стационара</li>
+            <li>За 30 / 7 / 5 дней: образ жизни, алкоголь, лекарства</li>
+            <li>Документы для коммерческой госпитализации и для ОМС</li>
+            <li>Вопросы, которые стоит задать о реабилитации</li>
+          </ol>
+        </div>
+      </div>
+      <div class="form-shell">
+        <h3>Отправить чек-лист</h3>
+        <p>Укажите email — пришлём PDF и краткое сопроводительное письмо</p>
+        <form class="form-grid" data-form>
+          <div class="field">
+            <label for="c-name">Имя</label>
+            <input id="c-name" name="name" required placeholder="Как к вам обращаться" />
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="c-phone">Телефон <span style="font-weight:400;color:var(--ink-muted)">(по желанию)</span></label>
+            <input id="c-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" />
+          </div>
+          <div class="field">
+            <label for="c-stage">На каком вы этапе?</label>
+            <select id="c-stage" name="stage">
+              <option>Только изучаю тему</option>
+              <option>Уже есть направление / рекомендации</option>
+              <option>Готовлюсь к операции в ближайшие месяцы</option>
+              <option>Интересует маршрут по ОМС</option>
+            </select>
+          </div>
+          <label class="field-check">
+            <input type="checkbox" required />
+            <span>Согласен(на) на обработку персональных данных и получение чек-листа на указанный email</span>
+          </label>
+          <label class="field-check">
+            <input type="checkbox" />
+            <span>Хочу редкие письма о подготовке к операции и записи к травматологу-ортопеду (можно отписаться)</span>
+          </label>
+          <button class="btn btn--primary btn--block btn--lg" type="submit">Получить бесплатный чек-лист</button>
+        </form>
+        <div class="form-success">Спасибо! Чек-лист отправлен на ваш email. Проверьте входящие и папку «Спам».</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="value">
+    <div class="container">
+      <div class="section__head">
+        <h2>Почему подготовка снижает тревожность</h2>
+        <p>Одна цель версии C — дать ощущение контроля до решения об операции</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Меньше неизвестности</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.95rem">Вы заранее понимаете этапы, документы и бытовые детали. Это уменьшает страх «вдруг что-то упущу».</p>
+        </div>
+        <div class="panel">
+          <h3>Лучший разговор с врачом</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.95rem">Чек-лист помогает прийти на консультацию с готовыми вопросами и снимками — приём проходит продуктивнее.</p>
+        </div>
+        <div class="panel">
+          <h3>Безопаснее для результата</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.95rem">Коррекция веса, ЛФК и согласование лекарств снижают риски и упрощают реабилитацию.</p>
+        </div>
+        <div class="panel">
+          <h3>Без давления</h3>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.95rem">Материал можно изучить в своём темпе. Запись к врачу — когда будете готовы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section__head">
+        <h2>Описание процедуры</h2>
+        <p>Кратко: что такое эндопротезирование</p>
+      </div>
+      <div class="prose">
+        <p>
+          Эндопротезирование — замена разрушенного сустава искусственным имплантатом.
+          В АО «Медицина» операцию выполняют опытные травматологи-ортопеды; типичная длительность — 1–2 часа.
+          Правильная подготовка и ранняя реабилитация помогают быстрее вернуться к повседневным движениям.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="indications">
+    <div class="container">
+      <div class="section__head">
+        <h2>Показания и противопоказания</h2>
+        <p>В чек-листе — напоминание обсудить это лично с врачом</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Частые показания</h3>
+          <ul>
+            <li>остеоартроз / коксартроз с сильной болью;</li>
+            <li>некроз головки бедренной кости;</li>
+            <li>последствия травм и врождённые патологии;</li>
+            <li>ревматоидный артрит с разрушением сустава.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Ограничения</h3>
+          <ul>
+            <li>активная инфекция, декомпенсация хронических болезней;</li>
+            <li>состояния, при которых операция не даст функционального эффекта;</li>
+            <li>индивидуальные риски — только после очной оценки.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prep">
+    <div class="container">
+      <div class="section__head">
+        <h2>Подготовка и реабилитация</h2>
+      </div>
+      <div class="prose">
+        <p>
+          За месяцы до операции: здоровый образ жизни, контроль веса, предоперационная физическая подготовка,
+          визиты к профильным специалистам. За неделю — без алкоголя; за 4–5 дней — корректировка антикоагулянтов
+          строго по назначению врача.
+        </p>
+        <p>
+          После операции важны ранняя активизация, ЛФК и соблюдение ограничений нагрузки.
+          В чек-листе — отдельный блок «что подготовить дома к возвращению из стационара».
+        </p>
+      </div>
+      <p style="margin-top:1.25rem">
+        <a class="btn btn--primary" href="#lead">Скачать полный чек-лист</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="doctors">
+    <div class="container">
+      <div class="section__head">
+        <h2>Информация о врачах</h2>
+        <p>Команда, на чьём опыте основаны рекомендации гайда</p>
+      </div>
+      <div class="doctors">
+        <article class="doctor">
+          <div class="doctor__avatar">ЕТ</div>
+          <h3>Тарасов Евгений Петрович</h3>
+          <p class="doctor__role">Травматолог-ортопед · Член АТОР</p>
+          <p class="doctor__meta">Стаж 22 года</p>
+        </article>
+        <article class="doctor">
+          <div class="doctor__avatar">ИО</div>
+          <h3>Одиноченко Илья Николаевич</h3>
+          <p class="doctor__role">Травматолог-ортопед</p>
+          <p class="doctor__meta">Стаж 18 лет</p>
+        </article>
+        <article class="doctor">
+          <div class="doctor__avatar">ГА</div>
+          <h3>Абкарян Георгий Мевлудович</h3>
+          <p class="doctor__role">Врач — травматолог-ортопед</p>
+          <p class="doctor__meta">Стаж 7 лет</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="oms">
+    <div class="container">
+      <div class="section__head">
+        <h2>Стоимость и условия по ОМС</h2>
+      </div>
+      <div class="price-card">
+        <div class="price-main">
+          <p class="price-main__label">Ориентир стоимости операции</p>
+          <p class="price-main__value">от 750 000 ₽</p>
+          <p>Точный расчёт — на консультации. В чек-листе есть раздел «какие вопросы задать по стоимости и программам».</p>
+          <a class="btn btn--primary" href="#lead">Сначала получить чек-лист</a>
+        </div>
+        <div class="price-side">
+          <h3>ОМС</h3>
+          <ul>
+            <li>тазобедренный и коленный суставы;</li>
+            <li>направление 057/у, полис, СНИЛС, паспорт;</li>
+            <li>анализы по требованиям врача.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="docs">
+    <div class="container">
+      <div class="section__head">
+        <h2>Документы для записи</h2>
+        <p>Краткий список — полный в PDF-чек-листе</p>
+      </div>
+      <ul class="docs-list">
+        <li>Паспорт, полис, СНИЛС</li>
+        <li>Направление 057/у (ОМС)</li>
+        <li>Снимки и выписки</li>
+        <li>Список лекарств и хронических диагнозов</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section__head">
+        <h2>Ответы на частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Это платная подписка?</summary>
+          <p>Нет. Чек-лист бесплатный. Дополнительная email-рассылка — только с вашего согласия, от неё можно отписаться.</p>
+        </details>
+        <details>
+          <summary>Чек-лист заменяет консультацию врача?</summary>
+          <p>Нет. Это информационный материал для подготовки. Показания, риски и тактику лечения определяет врач на очном приёме.</p>
+        </details>
+        <details>
+          <summary>Когда придёт письмо?</summary>
+          <p>В прототипе сразу появляется сообщение на экране. На боевом сайте письмо с чек-листом уходит на указанный email автоматически (проверьте также папку «Спам»).</p>
+        </details>
+        <details>
+          <summary>Можно ли потом записаться в клинику?</summary>
+          <p>Да. В письме будет ссылка на запись к травматологу-ортопеду АО «Медицина».</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="reviews">
+    <div class="container">
+      <div class="section__head">
+        <h2>Отзывы пациентов</h2>
+      </div>
+      <div class="reviews">
+        <blockquote class="review">
+          <p class="review__text">«Больше всего успокоило, что заранее объяснили этапы и реабилитацию. Когда понимаешь маршрут — меньше страха.»</p>
+          <p class="review__author">Николай</p>
+          <p class="review__meta">После эндопротезирования</p>
+        </blockquote>
+        <blockquote class="review">
+          <p class="review__text">«Всё прошло отлично. Персонал поддерживал, на вопросы отвечали спокойно и по делу.»</p>
+          <p class="review__author">Пациент</p>
+          <p class="review__meta">Стационар</p>
+        </blockquote>
+        <blockquote class="review">
+          <p class="review__text">«Рекомендую готовиться заранее: документы, снимки, вопросы врачу. Так консультация проходит гораздо спокойнее.»</p>
+          <p class="review__author">Пациент</p>
+          <p class="review__meta">Подготовка к операции</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band__inner">
+      <div>
+        <h2>Начните подготовку сегодня</h2>
+        <p>Скачайте чек-лист и пройдите путь к операции с большей ясностью и меньшим стрессом.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="#lead">Получить чек-лист</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>Медицинский дисклеймер</strong>
+        Чек-лист и тексты страницы нельзя использовать для самодиагностики и самолечения.
+        Лицензия № Л041-00110-77/00363409.
+      </div>
+      <div class="schema-note">
+        <strong>Комментарий к прототипу · микроразметка (версия C)</strong>
+        <ul style="margin:0.65rem 0 0;padding-left:1.2rem">
+          <li><strong>По ТЗ (уже в JSON-LD):</strong> <code>MedicalOrganization</code>, <code>MedicalWebPage</code>, <code>MedicalProcedure</code>, <code>BreadcrumbList</code>.</li>
+          <li><strong>Дополнительно:</strong> <code>Person</code> (Тарасов, Одиноченко, Абкарян) + <code>HowTo</code> + заглушка <code>DigitalDocument</code> с условным URL PDF.</li>
+          <li><strong>Перед публикацией:</strong> в JSON-LD заменить условные URL вида <code>…/jendoprotezirovanie/c/</code> и <code>…/checklist.pdf</code> на финальные канонические адреса страницы и реального файла чек-листа.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h3>АО «Медицина»</h3>
+          <p>125047, Москва, 2-й Тверской-Ямской пер., д. 10</p>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <p><a href="tel:+74959950033">+7 (495) 995-00-33</a></p>
+        </div>
+        <div>
+          <h3>Сценарий C</h3>
+          <p>Цель CTA — email lead в обмен на чек-лист подготовки.</p>
+        </div>
+      </div>
+      <p class="site-footer__copy">Прототип для A/B-тестирования</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="btn btn--primary btn--block" href="#lead">Получить чек-лист на email</a>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const shell = form.closest('.form-shell') || form;
+      shell.classList.add('is-sent');
+    });
+  });
+
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const contacts = document.querySelector('[data-header-contacts]');
+  if (toggle && contacts) {
+    toggle.addEventListener('click', () => {
+      const open = contacts.hasAttribute('hidden');
+      if (open) contacts.removeAttribute('hidden');
+      else contacts.setAttribute('hidden', '');
+    });
+  }
+});
+
+  </script>
+</body>
+</html>
